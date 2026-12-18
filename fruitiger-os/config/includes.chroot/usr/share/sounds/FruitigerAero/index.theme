@@ -1,0 +1,11 @@
+[Sound Theme]
+Name=Fruitiger Aero
+Name[ru]=Fruitiger Aero
+Comment=Original glassy Frutiger Aero sound theme for Fruitiger OS
+Comment[ru]=Оригинальная стеклянная звуковая тема Fruitiger Aero для Fruitiger OS
+Inherits=freedesktop
+Directories=stereo
+Example=notification
+
+[stereo]
+OutputProfile=stereo

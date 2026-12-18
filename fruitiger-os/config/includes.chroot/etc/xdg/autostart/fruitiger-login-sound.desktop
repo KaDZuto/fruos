@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Fruitiger Login Sound
+Comment=Play Fruitiger OS login sound once per session
+Exec=/usr/bin/fruitiger-login-sound
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+X-KDE-StartupNotify=false
+X-KDE-autostart-after=panel
+Terminal=false
+NoDisplay=true

@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Fruitiger OS Team"
+      }
+    ],
+    "Description": "Lush green meadow, leaves and glass bubbles",
+    "Id": "FruitigerGreenNature",
+    "License": "CC-BY-SA-4.0",
+    "Name": "Green Nature"
+  },
+  "X-KDE-PluginInfo-Name": "FruitigerGreenNature"
+}

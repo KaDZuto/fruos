@@ -1,0 +1,152 @@
+#!/bin/bash
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+
+echo "==> Fruitiger OS hook: branding and system setup"
+
+# --- OS identity ---
+ln -sf /usr/lib/os-release /etc/os-release || true
+echo "fruitiger-os" > /etc/hostname
+printf "127.0.0.1\tlocalhost\n127.0.1.1\tfruitiger-os\n\n::1\tlocalhost ip6-localhost ip6-loopback\nff02::1\tip6-allnodes\nff02::2\tip6-allrouters\n" > /etc/hosts
+
+# --- locale ---
+if ! grep -q '^en_US.UTF-8 UTF-8' /etc/locale.gen 2>/dev/null; then
+  echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen
+fi
+if ! grep -q '^ru_RU.UTF-8 UTF-8' /etc/locale.gen 2>/dev/null; then
+  echo 'ru_RU.UTF-8 UTF-8' >> /etc/locale.gen
+fi
+locale-gen en_US.UTF-8 ru_RU.UTF-8 || locale-gen || true
+update-locale LANG=en_US.UTF-8 || true
+
+# --- live user (precreate so live-config does not mess it up) ---
+if ! id fruitiger >/dev/null 2>&1; then
+  groupadd -g 1000 fruitiger || true
+  useradd -m -u 1000 -g 1000 -s /bin/bash -c "Fruitiger User" fruitiger || true
+fi
+echo "fruitiger:fruitiger" | chpasswd
+usermod -aG sudo,audio,video,plugdev,netdev,bluetooth,cdrom,floppy,dip,lpadmin,scanner fruitiger || true
+mkdir -p /home/fruitiger
+chown -R fruitiger:fruitiger /home/fruitiger || true
+
+# sudoers (live-config 0040-sudo will skip if this exists)
+mkdir -p /etc/sudoers.d
+echo "fruitiger ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/live
+chmod 0440 /etc/sudoers.d/live
+
+# --- skel/home defaults ---
+mkdir -p /etc/skel/.config
+# copy skel into existing home
+rsync -a /etc/skel/ /home/fruitiger/ || cp -a /etc/skel/. /home/fruitiger/
+chown -R fruitiger:fruitiger /home/fruitiger
+
+# face icon
+mkdir -p /usr/share/sddm/faces /var/lib/AccountsService/users /var/lib/AccountsService/icons
+if [ -f /usr/share/sddm/faces/fruitiger.face.icon ]; then
+  cp -f /usr/share/sddm/faces/fruitiger.face.icon /etc/skel/.face.icon || true
+  cp -f /usr/share/sddm/faces/fruitiger.face.icon /home/fruitiger/.face.icon || true
+  cp -f /usr/share/sddm/faces/fruitiger.face.icon /var/lib/AccountsService/icons/fruitiger || true
+fi
+cat > /var/lib/AccountsService/users/fruitiger << 'EOF'
+[User]
+Session=plasmax11
+Icon=/var/lib/AccountsService/icons/fruitiger
+SystemAccount=false
+EOF
+chmod 644 /var/lib/AccountsService/users/fruitiger || true
+
+# --- desktop theme (overlay our glass panel on default) ---
+if [ -d /usr/share/plasma/desktoptheme/default ]; then
+  rm -rf /usr/share/plasma/desktoptheme/FruitigerAero
+  cp -a /usr/share/plasma/desktoptheme/default /usr/share/plasma/desktoptheme/FruitigerAero
+elif [ -d /usr/share/plasma/desktoptheme/breeze-light ]; then
+  rm -rf /usr/share/plasma/desktoptheme/FruitigerAero
+  cp -a /usr/share/plasma/desktoptheme/breeze-light /usr/share/plasma/desktoptheme/FruitigerAero
+fi
+if [ -d /usr/share/fruitiger-os/theme/desktoptheme/FruitigerAero ]; then
+  cp -av /usr/share/fruitiger-os/theme/desktoptheme/FruitigerAero/. /usr/share/plasma/desktoptheme/FruitigerAero/
+fi
+
+# --- Plymouth ---
+if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+  plymouth-set-default-theme fruitiger-aero || true
+fi
+if [ -f /etc/plymouth/plymouthd.conf ]; then
+  mkdir -p /etc/plymouth
+  printf "[Daemon]\nTheme=fruitiger-aero\nShowDelay=0\nDeviceTimeout=8\n" > /etc/plymouth/plymouthd.conf
+fi
+
+# --- GRUB theme ---
+if [ -f /usr/share/grub/themes/fruitiger/theme.txt ]; then
+  mkdir -p /etc/default/grub.d
+  cat > /etc/default/grub.d/50-fruitiger.cfg << 'EOF'
+GRUB_DISTRIBUTOR="Fruitiger OS"
+GRUB_THEME="/usr/share/grub/themes/fruitiger/theme.txt"
+GRUB_BACKGROUND="/usr/share/grub/themes/fruitiger/background.png"
+GRUB_GFXMODE=1920x1080,1280x1024,1024x768,auto
+GRUB_GFXPAYLOAD_LINUX=keep
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+GRUB_TIMEOUT=5
+EOF
+fi
+
+# --- SDDM ---
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/00-fruitiger.conf << 'EOF'
+[Theme]
+Current=FruitigerAero
+
+[General]
+DisplayServer=x11
+Numlock=on
+
+[Users]
+DefaultPath=/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
+MinimumUid=1000
+MaximumUid=60000
+RememberLastUser=true
+RememberLastSession=true
+EOF
+mkdir -p /var/lib/sddm
+cat > /var/lib/sddm/state.conf << 'EOF'
+[Last]
+Session=/usr/share/xsessions/plasmax11.desktop
+User=fruitiger
+EOF
+
+# --- services ---
+systemctl set-default graphical.target || true
+systemctl enable sddm.service || true
+systemctl enable NetworkManager.service || true
+systemctl enable bluetooth.service || true
+systemctl enable systemd-timesyncd.service || true
+
+# --- PipeWire user services (mask pulseaudio leftovers) ---
+# PipeWire is socket/user activated via packages on Debian, nothing destructive here.
+
+# --- update caches ---
+if command -v fc-cache >/dev/null 2>&1; then fc-cache -f || true; fi
+if command -v update-icon-caches >/dev/null 2>&1; then update-icon-caches /usr/share/icons/hicolor || true; fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  for d in /usr/share/icons/*; do [ -d "$d" ] && gtk-update-icon-cache -f -q "$d" || true; done
+fi
+if command -v update-desktop-database >/dev/null 2>&1; then update-desktop-database /usr/share/applications || true; fi
+if command -v kbuildsycoca6 >/dev/null 2>&1; then echo "kbuildsycoca6 will run on first session"; fi
+
+# --- Calamares desktop icon on live desktop ---
+mkdir -p /etc/skel/Desktop /home/fruitiger/Desktop
+cp -f /usr/share/applications/fruitiger-installer.desktop /etc/skel/Desktop/ || true
+cp -f /usr/share/applications/fruitiger-installer.desktop /home/fruitiger/Desktop/ || true
+chmod +x /home/fruitiger/Desktop/fruitiger-installer.desktop || true
+chown -R fruitiger:fruitiger /home/fruitiger/Desktop || true
+
+# --- cleanup unwanted Debian branding leftovers in common places ---
+# keep package-managed files intact; only tweak obvious text files
+if [ -f /etc/debian_version ]; then :; fi
+
+# --- update initramfs with plymouth ---
+if command -v update-initramfs >/dev/null 2>&1; then
+  update-initramfs -u -k all || update-initramfs -u || true
+fi
+
+echo "==> Fruitiger OS hook complete"

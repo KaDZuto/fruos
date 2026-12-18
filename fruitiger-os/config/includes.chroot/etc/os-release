@@ -1,0 +1,11 @@
+PRETTY_NAME="Fruitiger OS 1.0 Aero Edition"
+NAME="Fruitiger OS"
+VERSION_ID="1.0"
+VERSION="1.0 (Aero Edition)"
+VERSION_CODENAME=trixie
+ID=fruitiger
+ID_LIKE=debian
+HOME_URL="https://fruitiger-os.local"
+SUPPORT_URL="https://fruitiger-os.local/support"
+BUG_REPORT_URL="https://fruitiger-os.local/issues"
+LOGO=fruitiger-os-logo

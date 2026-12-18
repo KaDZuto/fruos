@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+EVENT="${1:-notification}"
+SOUND="/usr/share/sounds/FruitigerAero/stereo/${EVENT}.oga"
+[ -f "$SOUND" ] || exit 0
+if command -v pw-play >/dev/null 2>&1; then
+  pw-play "$SOUND" >/dev/null 2>&1 & exit 0
+elif command -v paplay >/dev/null 2>&1; then
+  paplay "$SOUND" >/dev/null 2>&1 & exit 0
+elif command -v canberra-gtk-play >/dev/null 2>&1; then
+  canberra-gtk-play -f "$SOUND" >/dev/null 2>&1 & exit 0
+fi

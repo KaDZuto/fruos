@@ -1,0 +1,28 @@
+[General]
+ColorScheme=FruitigerAero
+Name=Fruitiger Aero
+TerminalApplication=konsole
+TerminalService=org.kde.konsole.desktop
+fixed=DejaVu Sans Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+font=Open Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Open Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Open Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Open Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+widgetStyle=kvantum
+
+[Icons]
+Theme=Papirus
+
+[KDE]
+LookAndFeelPackage=org.fruitiger.aero.desktop
+SingleClick=false
+widgetStyle=kvantum
+ColorScheme=FruitigerAero
+
+[Sounds]
+Theme=FruitigerAero
+Enable=true
+
+[PreviewSettings]
+EnableRemoteFolderThumbnail=false
+MaximumRemoteSize=0

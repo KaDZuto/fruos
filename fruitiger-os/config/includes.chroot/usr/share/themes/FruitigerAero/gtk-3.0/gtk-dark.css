@@ -1,0 +1,68 @@
+
+/* Fruitiger Aero GTK theme (light) - simple coherent override */
+@define-color theme_fg_color #203644;
+@define-color theme_bg_color #eef6fb;
+@define-color theme_base_color #ffffff;
+@define-color theme_selected_bg_color #4aa8e8;
+@define-color theme_selected_fg_color #ffffff;
+@define-color theme_text_color #203644;
+@define-color borders #9dc3da;
+@define-color insensitive_fg_color #7f98a8;
+@define-color insensitive_bg_color #e7f1f7;
+@define-color warning_color #f6a623;
+@define-color error_color #da4453;
+@define-color success_color #27ae60;
+@define-color link_color #0a63a8;
+
+* { outline-color: alpha(@theme_selected_bg_color, 0.7); }
+
+window, .background { background-color: @theme_bg_color; color: @theme_fg_color; }
+headerbar, .titlebar {
+  background-image: linear-gradient(to bottom, #f7fcff, #d8ecf8);
+  color: #204058;
+  border-bottom: 1px solid #9cc5dd;
+  box-shadow: inset 0 1px 0 #ffffff;
+  padding: 6px;
+}
+headerbar:backdrop, .titlebar:backdrop { background-image: linear-gradient(to bottom, #f0f5f8, #e1ebf1); color: #6e8796; }
+button {
+  background-image: linear-gradient(to bottom, #ffffff, #dceef8);
+  color: #204058;
+  border: 1px solid #9bc2da;
+  border-radius: 6px;
+  padding: 5px 10px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+button:hover { background-image: linear-gradient(to bottom, #ffffff, #cfe8f8); border-color: #6fb3e3; }
+button:active, button:checked { background-image: linear-gradient(to bottom, #bfe0f5, #e8f7ff); }
+button.suggested-action { background-image: linear-gradient(to bottom, #8fd3ff, #45a6e5); color: white; border-color: #3c93cf; }
+entry, textview, .view {
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+  border: 1px solid #a9cde1;
+  border-radius: 5px;
+  padding: 6px;
+}
+entry:focus, textview:focus { border-color: #58afe7; box-shadow: 0 0 0 2px alpha(#58afe7,0.2); }
+selection, *:selected { background-color: @theme_selected_bg_color; color: @theme_selected_fg_color; }
+.sidebar, placessidebar, .navigation-sidebar { background-color: #e9f4fa; color: #204058; }
+popover, menu, .menu, .context-menu {
+  background-color: #f8fcff;
+  color: #203644;
+  border: 1px solid #9fc6dc;
+  border-radius: 8px;
+}
+menuitem:hover, modelbutton:hover { background-color: #d7effd; }
+notebook > header { background-color: #e5f2f9; }
+notebook tab { padding: 6px 10px; border-radius: 6px 6px 0 0; }
+notebook tab:checked { background-color: #f7fcff; border: 1px solid #a9cde1; border-bottom: none; }
+scrollbar slider { background-color: #9ecae3; border-radius: 10px; min-width: 8px; min-height: 8px; }
+scrollbar slider:hover { background-color: #6db4df; }
+tooltip { background-color: #f3fbff; color: #203644; border: 1px solid #9fc6dc; border-radius: 6px; }
+check, radio { min-width: 16px; min-height: 16px; }
+progressbar trough, levelbar trough { background-color: #d8eaf4; border-radius: 6px; border: 1px solid #a9cde1; }
+progressbar progress, levelbar block.filled { background-image: linear-gradient(to bottom, #8ed8a8, #43b76d); border-radius: 6px; }
+scale trough { background-color: #d4e8f3; border-radius: 999px; min-height: 6px; }
+scale highlight { background-image: linear-gradient(to bottom, #88d3ff, #45a8e5); border-radius: 999px; }
+switch { border-radius: 999px; background-color: #c8dce8; }
+switch:checked { background-color: #66bce9; }

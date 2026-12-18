@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Install Fruitiger OS
+Name[ru]=Установить Fruitiger OS
+Comment=Install Fruitiger OS 1.0 Aero Edition to your computer
+Comment[ru]=Установка Fruitiger OS 1.0 Aero Edition на компьютер
+Exec=pkexec calamares
+Icon=fruitiger-os-logo
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true

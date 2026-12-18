@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Fruitiger Aero
+Description=Fruitiger OS 1.0 Aero Edition boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/fruitiger-aero
+ScriptFile=/usr/share/plymouth/themes/fruitiger-aero/fruitiger-aero.script

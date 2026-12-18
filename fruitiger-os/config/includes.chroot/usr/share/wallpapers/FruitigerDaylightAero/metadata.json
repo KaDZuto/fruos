@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Fruitiger OS Team"
+      }
+    ],
+    "Description": "Glass spheres over sunny green hills and clouds",
+    "Id": "FruitigerDaylightAero",
+    "License": "CC-BY-SA-4.0",
+    "Name": "Daylight Aero"
+  },
+  "X-KDE-PluginInfo-Name": "FruitigerDaylightAero"
+}

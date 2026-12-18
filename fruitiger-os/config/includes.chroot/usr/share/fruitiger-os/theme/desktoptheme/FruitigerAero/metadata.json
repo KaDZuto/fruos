@@ -1,0 +1,19 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Email": "dev@fruitiger-os.local",
+        "Name": "Fruitiger OS"
+      }
+    ],
+    "Category": "Plasma Theme",
+    "Description": "Fruitiger Aero glass desktop theme",
+    "EnabledByDefault": true,
+    "Id": "FruitigerAero",
+    "License": "GPL-2.0+",
+    "Name": "Fruitiger Aero",
+    "Version": "1.0",
+    "Website": "https://fruitiger-os.local"
+  },
+  "X-Plasma-API": "5.0"
+}

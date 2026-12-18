@@ -1,0 +1,47 @@
+#!/bin/sh
+set -e
+lb config noauto \
+  --mode debian \
+  --system live \
+  --interactive false \
+  --architecture amd64 \
+  --distribution trixie \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --mirror-bootstrap http://mirror.yandex.ru/debian \
+  --parent-mirror-bootstrap http://mirror.yandex.ru/debian \
+  --mirror-chroot http://mirror.yandex.ru/debian \
+  --parent-mirror-chroot http://mirror.yandex.ru/debian \
+  --mirror-binary http://mirror.yandex.ru/debian \
+  --parent-mirror-binary http://mirror.yandex.ru/debian \
+  --mirror-chroot-security http://security.debian.org/ \
+  --parent-mirror-chroot-security http://security.debian.org/ \
+  --mirror-binary-security http://security.debian.org/ \
+  --parent-mirror-binary-security http://security.debian.org/ \
+  --security false \
+  --updates false \
+  --backports false \
+  --apt-recommends false \
+  --apt-indices false \
+  --linux-flavours amd64 \
+  --linux-packages linux-image \
+  --initramfs live-boot \
+  --bootappend-live "boot=live components quiet splash username=fruitiger noautologin hostname=fruitiger-os locales=en_US.UTF-8,ru_RU.UTF-8 keyboard-layouts=us,ru" \
+  --bootloaders "syslinux,grub-efi" \
+  --binary-images iso-hybrid \
+  --image-name "Fruitiger-OS-1.0-Aero-amd64" \
+  --iso-application "Fruitiger OS 1.0 Aero Edition" \
+  --iso-preparer "Fruitiger OS live-build" \
+  --iso-publisher "Fruitiger OS project" \
+  --iso-volume "FRUITIGER_OS_1_0" \
+  --checksums sha256 \
+  --zsync false \
+  --memtest none \
+  --win32-loader false \
+  --debian-installer none \
+  --firmware-chroot true \
+  --firmware-binary true \
+  --chroot-filesystem squashfs \
+  --chroot-squashfs-compression-type xz \
+  --uefi-secure-boot disable \
+  --initsystem systemd \
+  "${@}"

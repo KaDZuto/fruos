@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Fruitiger OS Team"
+      }
+    ],
+    "Description": "Turquoise glass ocean with islands and bubbles",
+    "Id": "FruitigerOceanGlass",
+    "License": "CC-BY-SA-4.0",
+    "Name": "Ocean Glass"
+  },
+  "X-KDE-PluginInfo-Name": "FruitigerOceanGlass"
+}

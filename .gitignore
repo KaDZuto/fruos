@@ -1,0 +1,14 @@
+# Build work directory (huge, reproducible)
+work/
+
+# Large release artifacts (ISO uploaded as GitHub Release asset)
+release/*.iso
+release/*.img
+release/*.hybrid.iso
+
+# Logs can be regenerated
+# logs/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

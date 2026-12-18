@@ -1,0 +1,24 @@
+Fruitiger OS 1.0 Aero Edition
+=============================
+ISO: Fruitiger-OS-1.0-Aero-amd64.iso
+Base: Debian 13 (trixie) amd64
+Build system: Debian live-build (lb) in podman container fruos-builder:13
+Build date: 2026-12-16
+Build host: Omarchy Linux (local)
+Mirror: http://mirror.yandex.ru/debian (main contrib non-free non-free-firmware)
+Security: http://security.debian.org/debian-security (configured in final sources; live build used --security false for stability)
+
+Desktop: KDE Plasma 6 (X11 session default in SDDM state), KWin, SDDM, PipeWire/WirePlumber
+Installer: Calamares (custom Fruitiger branding/config)
+Boot: hybrid ISO (syslinux/grub-efi), UEFI+BIOS capable image
+
+Branding: Fruitiger OS / 1.0 Aero Edition
+Live user: fruitiger (password: fruitiger)
+Hostname: fruitiger-os
+Locales: en_US.UTF-8 (default), ru_RU.UTF-8 generated
+Keyboard layouts: us,ru (grp:alt_shift_toggle)
+
+Notes:
+- ISO filename includes amd64 once in release; build artifact was Fruitiger-OS-1.0-Aero-amd64-amd64.hybrid.iso (live-build arch suffix).
+- Build log: logs/build-main.log
+- Source project: fruitiger-os/

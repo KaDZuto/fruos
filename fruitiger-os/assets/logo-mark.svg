@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <!-- outer glass ring -->
+    <radialGradient id="orbBase" cx="38%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#e9ffff"/>
+      <stop offset="22%" stop-color="#8ce9fb"/>
+      <stop offset="55%" stop-color="#22b8ea"/>
+      <stop offset="82%" stop-color="#0874c4"/>
+      <stop offset="100%" stop-color="#043e86"/>
+    </radialGradient>
+    <radialGradient id="orbInner" cx="50%" cy="62%" r="58%">
+      <stop offset="0%" stop-color="#b8ffd8" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#25d3c4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0a4f9e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fruitGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#b6fff4"/>
+      <stop offset="30%" stop-color="#3fe0ef"/>
+      <stop offset="65%" stop-color="#0fa7dd"/>
+      <stop offset="100%" stop-color="#0760a8"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8ff8a"/>
+      <stop offset="40%" stop-color="#7ee64c"/>
+      <stop offset="100%" stop-color="#1b9a3c"/>
+    </linearGradient>
+    <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9ed36a"/>
+      <stop offset="100%" stop-color="#3c7d2a"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="rim" cx="50%" cy="50%" r="50%">
+      <stop offset="82%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="93%" stop-color="#d6fbff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#043263" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#043263" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="softer" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- soft drop shadow -->
+  <ellipse cx="256" cy="448" rx="168" ry="30" fill="url(#shadow)" filter="url(#softer)"/>
+
+  <!-- outer glass sphere -->
+  <circle cx="256" cy="256" r="224" fill="url(#orbBase)"/>
+  <circle cx="256" cy="256" r="224" fill="url(#orbInner)"/>
+  <circle cx="256" cy="256" r="224" fill="url(#rim)"/>
+
+  <!-- glassy apple/fruit silhouette inside orb -->
+  <g>
+    <!-- stem -->
+    <path d="M262 196 C258 165 272 140 296 124 C292 150 286 172 274 196 Z" fill="url(#stemGrad)" stroke="#2c6d24" stroke-width="2" stroke-opacity="0.35"/>
+    <!-- leaf -->
+    <path d="M286 150 C318 112 366 106 396 132 C370 170 320 176 286 150 Z" fill="url(#leafGrad)" stroke="#2a8b35" stroke-width="2.5" stroke-opacity="0.45"/>
+    <path d="M292 150 C324 140 356 134 386 132" fill="none" stroke="#e8ffd0" stroke-width="3" stroke-opacity="0.65" stroke-linecap="round"/>
+    <path d="M318 140 C332 150 344 158 352 166" fill="none" stroke="#1f7e2c" stroke-width="1.6" stroke-opacity="0.35" stroke-linecap="round"/>
+    <!-- apple body: two lobes with dimple -->
+    <path d="M256 192
+             C214 170 146 180 130 246
+             C112 322 158 402 226 414
+             C242 417 252 412 262 410
+             C272 412 282 417 298 414
+             C366 402 410 322 392 246
+             C376 180 308 170 266 192
+             C262 193 260 193 256 192 Z"
+          fill="url(#fruitGrad)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+    <!-- inner glow -->
+    <ellipse cx="250" cy="300" rx="104" ry="88" fill="#b5fff8" opacity="0.20" filter="url(#softer)"/>
+    <!-- big curved specular highlight -->
+    <path d="M160 250 C172 210 214 198 252 208 C224 214 190 232 178 268 C172 286 156 278 160 250 Z" fill="url(#gloss)" opacity="0.92"/>
+    <ellipse cx="180" cy="224" rx="26" ry="14" transform="rotate(-32 180 224)" fill="#ffffff" opacity="0.75" filter="url(#soft)"/>
+    <!-- small lower bounce light -->
+    <path d="M316 384 C350 366 370 334 372 300 C388 340 362 392 322 398 C314 399 310 389 316 384 Z" fill="#d7fffb" opacity="0.55"/>
+    <!-- water droplet on fruit -->
+    <path d="M322 268 C322 268 340 288 340 302 C340 313 332 321 322 321 C312 321 304 313 304 302 C304 288 322 268 322 268 Z" fill="#ffffff" opacity="0.30" stroke="#eaffff" stroke-opacity="0.65" stroke-width="2"/>
+    <ellipse cx="315" cy="299" rx="5" ry="7" fill="#ffffff" opacity="0.85"/>
+  </g>
+
+  <!-- big glass sphere gloss on top-left -->
+  <path d="M78 190 C104 100 196 46 286 40 C208 62 136 110 112 196 C98 244 68 238 78 190 Z" fill="url(#gloss)" opacity="0.86"/>
+  <ellipse cx="150" cy="108" rx="46" ry="20" transform="rotate(-38 150 108)" fill="#ffffff" opacity="0.72" filter="url(#soft)"/>
+
+  <!-- lower reflected light inside glass -->
+  <path d="M392 352 C414 306 420 252 408 206 C440 268 434 342 396 380 C386 390 382 366 392 352 Z" fill="#c9fbff" opacity="0.62"/>
+
+  <!-- tiny sparkle stars -->
+  <g fill="#ffffff">
+    <path d="M108 330 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 z" opacity="0.85"/>
+    <path d="M418 142 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 z" opacity="0.8"/>
+    <circle cx="396" cy="214" r="4" opacity="0.8"/>
+    <circle cx="118" cy="152" r="3" opacity="0.8"/>
+    <circle cx="362" cy="404" r="3.5" opacity="0.6"/>
+  </g>
+</svg>

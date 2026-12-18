@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Fruitiger OS Team"
+      }
+    ],
+    "Description": "Clean signature blue sky with cumulus clouds and glass",
+    "Id": "FruitigerBlueSky",
+    "License": "CC-BY-SA-4.0",
+    "Name": "Blue Sky"
+  },
+  "X-KDE-PluginInfo-Name": "FruitigerBlueSky"
+}

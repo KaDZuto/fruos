@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+RUNTIME="${XDG_RUNTIME_DIR:-/tmp}"
+STAMP="$RUNTIME/fruitiger-login-sound.$(id -u).stamp"
+# avoid replay during same session (panel restarts etc.)
+if [ -f "$STAMP" ]; then
+  exit 0
+fi
+mkdir -p "$RUNTIME"
+echo "$$" > "$STAMP"
+
+SOUND="/usr/share/sounds/FruitigerAero/stereo/desktop-login.oga"
+[ -f "$SOUND" ] || exit 0
+
+# wait for audio session to settle
+sleep 2
+
+if command -v pw-play >/dev/null 2>&1; then
+  pw-play "$SOUND" >/dev/null 2>&1 || true
+elif command -v paplay >/dev/null 2>&1; then
+  paplay "$SOUND" >/dev/null 2>&1 || true
+elif command -v aplay >/dev/null 2>&1; then
+  aplay -q "$SOUND" >/dev/null 2>&1 || true
+fi

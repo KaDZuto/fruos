@@ -1,0 +1,18 @@
+[Global]
+IconName=fruitiger-os-logo
+Comment=Fruitiger OS notifications
+
+[Event/notification]
+Name=Notification
+Sound=notification
+Action=Sound|Popup
+
+[Event/warning]
+Name=Warning
+Sound=dialog-warning
+Action=Sound|Popup
+
+[Event/error]
+Name=Error
+Sound=dialog-error
+Action=Sound|Popup

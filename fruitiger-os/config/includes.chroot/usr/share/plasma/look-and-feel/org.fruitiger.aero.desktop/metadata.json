@@ -1,0 +1,20 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Email": "dev@fruitiger-os.local",
+        "Name": "Fruitiger OS"
+      }
+    ],
+    "Category": "Global Themes (Plasma 6)",
+    "Description": "Fruitiger Aero - glassy Frutiger Aero theme for Fruitiger OS",
+    "Id": "org.fruitiger.aero.desktop",
+    "License": "GPL-2.0+",
+    "Name": "Fruitiger Aero",
+    "Version": "1.0",
+    "Website": "https://fruitiger-os.local"
+  },
+  "Keywords": "Desktop;Workspace;Appearance;Look and Feel;",
+  "X-Plasma-APIVersion": "2"
+}

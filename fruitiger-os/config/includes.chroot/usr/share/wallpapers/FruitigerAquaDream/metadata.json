@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Fruitiger OS Team"
+      }
+    ],
+    "Description": "Abstract underwater glass ribbons and glowing spheres",
+    "Id": "FruitigerAquaDream",
+    "License": "CC-BY-SA-4.0",
+    "Name": "Aqua Dream"
+  },
+  "X-KDE-PluginInfo-Name": "FruitigerAquaDream"
+}
