@@ -16,9 +16,17 @@ CFG = os.path.join(ROOT, "config")
 CHROOT = os.path.join(CFG, "includes.chroot")
 BOOT = os.path.join(CFG, "bootloaders")
 WP = os.path.join(ASSETS, "wallpapers")
-F_BOLD = "/usr/share/fonts/TTF/OpenSans-Bold.ttf"
-F_SEMI = "/usr/share/fonts/TTF/OpenSans-SemiBold.ttf"
-F_REG = "/usr/share/fonts/TTF/OpenSans-Regular.ttf"
+FONT_DIR = os.path.join(ASSETS, "fonts")
+
+
+def _font_path(name):
+    local = os.path.join(FONT_DIR, name)
+    return local if os.path.exists(local) else os.path.join("/usr/share/fonts/TTF", name)
+
+
+F_BOLD = _font_path("OpenSans-Bold.ttf")
+F_SEMI = _font_path("OpenSans-SemiBold.ttf")
+F_REG = _font_path("OpenSans-Regular.ttf")
 
 BLUE_DEEP = (8, 48, 104)
 BLUE = (24, 124, 220)

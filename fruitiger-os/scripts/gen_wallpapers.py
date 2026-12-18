@@ -15,7 +15,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "wallpapers")
-FONT_BOLD = "/usr/share/fonts/TTF/OpenSans-Bold.ttf"
+_FONT_LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts", "OpenSans-Bold.ttf")
+FONT_BOLD = _FONT_LOCAL if os.path.exists(_FONT_LOCAL) else "/usr/share/fonts/TTF/OpenSans-Bold.ttf"
 
 
 # ----------------------------------------------------------------------------
